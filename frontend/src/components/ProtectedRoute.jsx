@@ -5,7 +5,12 @@ export default function ProtectedRoute({ roles }) {
   const { token, role } = useAuth();
   if (!token) return <Navigate to="/" replace />;
   if (roles && !roles.includes(role)) {
-    return <Navigate to={role === 'doctor' ? '/doctor' : '/my-appointments'} replace />;
+    const destination = role === 'doctor'
+      ? '/doctor'
+      : role === 'admin'
+        ? '/admin'
+        : '/my-appointments';
+    return <Navigate to={destination} replace />;
   }
   return <Outlet />;
 }

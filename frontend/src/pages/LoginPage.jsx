@@ -4,6 +4,12 @@ import { Navigate, useNavigate } from 'react-router-dom';
 import { apiRequest } from '../api';
 import { useAuth } from '../context/AuthContext';
 
+function getHomePath(role) {
+  if (role === 'doctor') return '/doctor';
+  if (role === 'admin') return '/admin';
+  return '/book';
+}
+
 export default function LoginPage() {
   const { token, role, login } = useAuth();
   const navigate = useNavigate();
@@ -12,7 +18,7 @@ export default function LoginPage() {
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
-  if (token) return <Navigate to={role === 'doctor' ? '/doctor' : '/book'} replace />;
+  if (token) return <Navigate to={getHomePath(role)} replace />;
 
   function update(event) {
     setForm({ ...form, [event.target.name]: event.target.value });
@@ -29,7 +35,7 @@ export default function LoginPage() {
         : form;
       const result = await apiRequest(path, { method: 'POST', body: JSON.stringify(body) });
       login(result.data);
-      navigate(result.data.user.role === 'doctor' ? '/doctor' : '/book', { replace: true });
+      navigate(getHomePath(result.data.user.role), { replace: true });
     } catch (requestError) {
       setError(requestError.message);
     } finally {

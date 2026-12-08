@@ -1,10 +1,11 @@
-import { CalendarDays, LogOut, Stethoscope } from 'lucide-react';
+import { CalendarDays, LayoutDashboard, LogOut, Stethoscope } from 'lucide-react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 
 export default function NavBar() {
   const { user, role, logout } = useAuth();
   const navigate = useNavigate();
+  const homePath = role === 'doctor' ? '/doctor' : role === 'admin' ? '/admin' : '/book';
 
   function handleLogout() {
     logout();
@@ -13,7 +14,7 @@ export default function NavBar() {
 
   return (
     <header className="topbar">
-      <Link to={role === 'doctor' ? '/doctor' : '/book'} className="brand">
+      <Link to={homePath} className="brand">
         <span className="brand-icon"><span className="plus-mark">+</span></span>
         <span>Medi<span className="brand-light">Slot</span></span>
       </Link>
@@ -21,6 +22,10 @@ export default function NavBar() {
         {role === 'doctor' ? (
           <NavLink to="/doctor" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>
             <Stethoscope size={17} /> Doctor panel
+          </NavLink>
+        ) : role === 'admin' ? (
+          <NavLink to="/admin" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>
+            <LayoutDashboard size={17} /> Admin console
           </NavLink>
         ) : (
           <>

@@ -17,4 +17,6 @@ const APPOINTMENT_STATUSES = [
   'cancelled',
 ];
 
-module.exports = { TIME_SLOTS, APPOINTMENT_STATUSES };
+const DOCTORS_CACHE_KEY = 'doctors:all';
+
+module.exports = { TIME_SLOTS, APPOINTMENT_STATUSES, DOCTORS_CACHE_KEY };

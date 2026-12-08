@@ -7,9 +7,11 @@ const errorHandler = require('./middleware/errorHandler');
 require('./listeners/reminderListener');
 
 const app = express();
-const allowedOrigins = (process.env.FRONTEND_URL || 'http://localhost:5173')
-  .split(',')
-  .map((origin) => origin.trim());
+const allowedOrigins = [
+  ...((process.env.FRONTEND_URL || '').split(',').map((origin) => origin.trim()).filter(Boolean)),
+  'http://localhost:5173',
+  'http://127.0.0.1:5173',
+];
 
 app.use(requestLogger);
 app.use(cors({ origin: allowedOrigins }));
@@ -17,6 +19,7 @@ app.use(express.json({ limit: '100kb' }));
 
 app.get('/api/v1/health', (req, res) => res.json({ success: true, message: 'MediSlot API is running.' }));
 app.use('/api/v1/auth', require('./routes/authRoutes'));
+app.use('/api/v1/admin', require('./routes/adminRoutes'));
 app.use('/api/v1/doctors', require('./routes/doctorRoutes'));
 app.use('/api/v1/appointments', require('./routes/appointmentRoutes'));
 
